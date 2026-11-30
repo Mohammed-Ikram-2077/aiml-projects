@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowRight, ArrowUpRight, Instagram, MapPin, Menu as MenuIcon, X } from 'lucide-react';
 import './styles.css';
@@ -24,6 +24,139 @@ const menuItems = [
   { name: 'Garden salad', desc: 'Crunchy greens, seasonal veg and dressing', price: '₹360', tag: 'FRESH', image: 'photo-1512621776951-a57141f2eefd' },
 ];
 const photo = (id, width=1000) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
+
+function LiquidReveal() {
+  const frameRef = useRef(null);
+  const canvasRef = useRef(null);
+  const pointerRef = useRef(null);
+  const [cursor, setCursor] = useState(null);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    const canvas = canvasRef.current;
+    if (!frame || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const mask = document.createElement('canvas');
+    const maskCtx = mask.getContext('2d');
+    const revealImage = new Image();
+    revealImage.crossOrigin = 'anonymous';
+    revealImage.src = photo('photo-1495474472287-4d71bcdd2085', 1400);
+
+    let points = [];
+    let size = { width: 0, height: 0, ratio: 1 };
+    let frameId;
+
+    const resize = () => {
+      const rect = frame.getBoundingClientRect();
+      size = { width: rect.width, height: rect.height, ratio: Math.min(window.devicePixelRatio || 1, 2) };
+      canvas.width = mask.width = Math.round(size.width * size.ratio);
+      canvas.height = mask.height = Math.round(size.height * size.ratio);
+      canvas.style.width = `${size.width}px`;
+      canvas.style.height = `${size.height}px`;
+      ctx.setTransform(size.ratio, 0, 0, size.ratio, 0, 0);
+      maskCtx.setTransform(size.ratio, 0, 0, size.ratio, 0, 0);
+    };
+
+    const addPoint = (event) => {
+      const rect = frame.getBoundingClientRect();
+      const x = Math.max(0, Math.min(event.clientX - rect.left, rect.width));
+      const y = Math.max(0, Math.min(event.clientY - rect.top, rect.height));
+      const previous = points[points.length - 1];
+      if (previous && Math.hypot(x - previous.x, y - previous.y) < 5) return;
+      points.push({ x, y, time: performance.now() });
+      if (points.length > 90) points = points.slice(-90);
+      pointerRef.current = { x, y };
+      setCursor({ x, y });
+    };
+
+    const leave = () => {
+      pointerRef.current = null;
+      setCursor(null);
+    };
+    const draw = (now) => {
+      const life = 1050;
+      points = points.filter((point) => now - point.time < life);
+      ctx.clearRect(0, 0, size.width, size.height);
+      maskCtx.clearRect(0, 0, size.width, size.height);
+
+      if (points.length && revealImage.complete && revealImage.naturalWidth) {
+        maskCtx.save();
+        maskCtx.filter = 'blur(13px)';
+        maskCtx.lineCap = 'round';
+        maskCtx.lineJoin = 'round';
+        const first = points[0];
+        maskCtx.beginPath();
+        maskCtx.moveTo(first.x, first.y);
+        for (let i = 1; i < points.length; i++) {
+          const point = points[i];
+          const age = (now - point.time) / life;
+          const radius = 48 * (1 - age * 0.55);
+          maskCtx.strokeStyle = `rgba(255,255,255,${1 - age * 0.8})`;
+          maskCtx.lineWidth = radius * 1.35;
+          maskCtx.lineTo(point.x, point.y);
+          maskCtx.stroke();
+          maskCtx.beginPath();
+          maskCtx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+          maskCtx.fillStyle = `rgba(255,255,255,${1 - age * 0.65})`;
+          maskCtx.fill();
+          maskCtx.beginPath();
+          maskCtx.moveTo(point.x, point.y);
+        }
+        maskCtx.restore();
+
+        const tip = pointerRef.current;
+        if (tip) {
+          maskCtx.save();
+          maskCtx.filter = 'blur(13px)';
+          maskCtx.beginPath();
+          maskCtx.arc(tip.x, tip.y, 54, 0, Math.PI * 2);
+          maskCtx.fillStyle = 'white';
+          maskCtx.fill();
+          maskCtx.restore();
+        }
+
+        ctx.drawImage(revealImage, 0, 0, size.width, size.height);
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.drawImage(mask, 0, 0, size.width, size.height);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      if (points.length) frameId = requestAnimationFrame(draw);
+      else frameId = 0;
+    };
+
+    const start = () => {
+      if (!frameId) frameId = requestAnimationFrame(draw);
+    };
+    const handleMove = (event) => { addPoint(event); start(); };
+    const handleLeave = () => { leave(); start(); };
+    const observer = new ResizeObserver(resize);
+    observer.observe(frame);
+    resize();
+    frame.addEventListener('pointermove', handleMove);
+    frame.addEventListener('pointerleave', handleLeave);
+    frame.addEventListener('pointerup', handleLeave);
+    frame.addEventListener('pointercancel', handleLeave);
+    revealImage.onload = start;
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      observer.disconnect();
+      frame.removeEventListener('pointermove', handleMove);
+      frame.removeEventListener('pointerleave', handleLeave);
+      frame.removeEventListener('pointerup', handleLeave);
+      frame.removeEventListener('pointercancel', handleLeave);
+    };
+  }, []);
+
+  return <div className="liquid-reveal" ref={frameRef}>
+    <canvas className="liquid-canvas" ref={canvasRef} aria-hidden="true" />
+    <span className="liquid-hint"><span className="liquid-hint-dot"/> MOVE TO REVEAL</span>
+    {cursor && <span className="liquid-cursor" style={{ left: cursor.x, top: cursor.y }} aria-hidden="true" />}
+    <span className="sr-only">Move your pointer across the café image to reveal another coffee scene.</span>
+  </div>;
+}
 
 function App() {
   const [scroll, setScroll] = useState(0);
@@ -58,6 +191,7 @@ function App() {
         <div className="hero-stage" style={{ perspective: '1100px' }}>
           <div className="hero-photo-wrap" style={{ transform: `translateY(${-parallax}px) rotateX(${heroTilt}deg)` }}>
             <img className="hero-photo" src={photo('photo-1445116572660-236099ec97a0', 1600)} alt="Sunlit modern café interior" />
+            <LiquidReveal />
             <div className="photo-shade"/>
             <div className="hero-caption"><span>YOUR NEIGHBORHOOD<br/>COFFEE SPOT</span><span className="caption-mark">✳</span></div>
           </div>
