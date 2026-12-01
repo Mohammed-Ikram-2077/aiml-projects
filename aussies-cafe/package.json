@@ -1,9 +1,9 @@
 {
-  "name": "aussies-cafe",
+  "name": "elan-cafe",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": { "dev": "vite", "build": "vite build --base=./", "preview": "vite preview" },
-  "dependencies": { "@vitejs/plugin-react": "latest", "vite": "latest", "react": "latest", "react-dom": "latest", "lucide-react": "^0.468.0" },
-  "devDependencies": {}
+  "dependencies": {},
+  "devDependencies": { "vite": "^8.3.6" }
 }

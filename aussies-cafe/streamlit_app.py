@@ -12,7 +12,7 @@ DIST = ROOT / "dist"
 
 
 def load_site_html() -> str:
-    """Inline Vite's built assets so the React site can run in a Streamlit iframe."""
+    """Load the standalone café page and inline Vite's tiny module preload helper."""
     html_path = DIST / "index.html"
     if not html_path.exists():
         raise FileNotFoundError("The built site is missing. Run `npm run build` first.")
@@ -39,7 +39,7 @@ def load_site_html() -> str:
     return html
 
 
-st.set_page_config(page_title="Aussies Cafe", page_icon="☕", layout="wide")
+st.set_page_config(page_title="Élan Café", page_icon="☕", layout="wide")
 st.markdown(
     """
     <style>
