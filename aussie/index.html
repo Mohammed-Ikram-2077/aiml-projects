@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Élan Café — Signature S'mores Iced Latte &amp; Specialty Craft</title>
-  <meta name="description" content="Élan Café — A luxury specialty café experience featuring our signature S'mores Iced Latte, handcrafted coffees, gourmet burgers, and artisan desserts." />
+  <title>Aussie — Signature S'mores Iced Latte &amp; Specialty Craft</title>
+  <meta name="description" content="Aussie — A luxury specialty café experience featuring our signature S'mores Iced Latte, handcrafted coffees, gourmet burgers, and artisan desserts." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1491,9 +1491,9 @@
   <!-- ==================== NAVIGATION ==================== -->
   <header class="navbar" id="navbar">
     <div class="nav-inner">
-      <a href="#hero-anchor" class="brand-mark" aria-label="Élan Café Home">
+      <a href="#hero-anchor" class="brand-mark" aria-label="Aussie Home">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>Élan Café</span>
+        <span>Aussie</span>
       </a>
 
       <nav aria-label="Primary Navigation">
@@ -1711,14 +1711,14 @@
     <section class="story-section" id="story" aria-labelledby="story-heading">
       <div class="story-grid">
         <div class="story-image-frame">
-          <img id="story-hero-img" src="./assets/story/cafe-story.webp" alt="Warm ambient specialty coffee bar at Élan Café" loading="lazy" />
+          <img id="story-hero-img" src="./assets/story/cafe-story.webp" alt="Warm ambient specialty coffee bar at Aussie" loading="lazy" />
         </div>
 
         <div>
           <span class="eyebrow">Our Philosophy</span>
           <h2 class="section-title" id="story-heading">Good Coffee. Great Company.</h2>
           <p class="story-editorial-copy">
-            Élan Café was envisioned as a quiet refuge from hurried mornings — a warm, tactile space where the aroma of freshly ground espresso meets the unhurried rhythm of good conversation.
+            Aussie was envisioned as a quiet refuge from hurried mornings — a warm, tactile space where the aroma of freshly ground espresso meets the unhurried rhythm of good conversation.
           </p>
           <p class="story-editorial-copy">
             Whether you arrive for a toasted S'mores Iced Latte layered with molten chocolate and graham crumble, or stay late over a seared brioche burger and warm chocolate brownie, every plate and pour is prepared with deliberate care.
@@ -1746,7 +1746,7 @@
         <div>
           <div class="brand-mark" style="margin-bottom: 14px;">
             <span class="brand-dot" aria-hidden="true"></span>
-            <span>Élan Café</span>
+            <span>Aussie</span>
           </div>
           <p class="section-lead" style="font-size: 0.9rem;">
             Specialty coffee, gourmet kitchen craft, and warm café moments. Designed as an interactive showcase and demonstration ordering experience.
@@ -1770,7 +1770,7 @@
           <ul class="footer-list">
             <li>[Editable Café Street Address]</li>
             <li>[Neighbourhood / City Placeholder]</li>
-            <li>[hello@elan-cafe-demo.example]</li>
+            <li>[hello@aussie-demo.example]</li>
           </ul>
         </div>
 
@@ -1785,7 +1785,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Élan Café. Interactive Showcase &amp; Demonstration Menu.</span>
+        <span>© 2026 Aussie. Interactive Showcase &amp; Demonstration Menu.</span>
         <span>All ordering &amp; checkout actions are simulated locally (no live payment backend).</span>
       </div>
     </div>
@@ -1827,7 +1827,7 @@
       'use strict';
 
       // Injected by app.py when running in Streamlit, or resolved relative to ./assets in standalone mode
-      const INJECTED = window.__ELAN_ASSETS__ || null;
+      const INJECTED = window.__AUSSIE_ASSETS__ || null;
 
       function assetUrl(relPath) {
         if (INJECTED && INJECTED.files && INJECTED.files[relPath]) {
@@ -2086,7 +2086,7 @@
       });
 
       // ==================== SHOPPING BAG STATE ====================
-      const STORAGE_KEY = 'elan_cafe_bag_v1';
+      const STORAGE_KEY = 'aussie_bag_v1';
       let bag = [];
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -2218,7 +2218,7 @@
       checkoutBtn.addEventListener('click', () => {
         const count = bag.reduce((s, i) => s + i.qty, 0);
         const total = bag.reduce((s, i) => s + i.price * i.qty, 0);
-        const orderCode = 'ELAN-' + Math.floor(1000 + Math.random() * 9000);
+        const orderCode = 'AUSSIE-' + Math.floor(1000 + Math.random() * 9000);
         orderConfirmEl.innerHTML = `<strong>Demo Order Confirmed (${orderCode})</strong><br/>${count} item(s) · Total ₹${total.toLocaleString('en-IN')}. Simulated confirmation only.`;
         orderConfirmEl.classList.add('visible');
         bag = [];

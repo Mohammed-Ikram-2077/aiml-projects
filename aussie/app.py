@@ -1,4 +1,4 @@
-"""Streamlit entry point for the Élan Café cinematic web experience."""
+"""Streamlit entry point for the Aussie cinematic web experience."""
 
 from __future__ import annotations
 
@@ -120,7 +120,7 @@ def build_embedded_html(_signature: str) -> str:
         "frameCount": len(frame_uris),
     }
 
-    injection = f"<script>window.__ELAN_ASSETS__ = {json.dumps(payload)};</script>"
+    injection = f"<script>window.__AUSSIE_ASSETS__ = {json.dumps(payload)};</script>"
     if "</head>" in html:
         return html.replace("</head>", f"{injection}\n</head>", 1)
     return injection + html
@@ -128,7 +128,7 @@ def build_embedded_html(_signature: str) -> str:
 
 def main() -> None:
     st.set_page_config(
-        page_title="Élan Café — Signature S'mores Iced Latte",
+        page_title="Aussie — Signature S'mores Iced Latte",
         page_icon="☕",
         layout="wide",
         initial_sidebar_state="collapsed",

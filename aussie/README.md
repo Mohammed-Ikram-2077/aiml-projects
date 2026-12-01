@@ -1,11 +1,11 @@
-# Élan Café — Cinematic Specialty Café & Scroll-Linked Experience
+# Aussie — Cinematic Specialty Café & Scroll-Linked Experience
 
-An Apple-inspired, cinematic scrollytelling café experience built for **Élan Café**, spotlighting the signature **S'mores Iced Latte** alongside handcrafted coffees, gourmet burgers, sides, and artisan desserts.
+An Apple-inspired, cinematic scrollytelling café experience built for **Aussie**, spotlighting the signature **S'mores Iced Latte** alongside handcrafted coffees, gourmet burgers, sides, and artisan desserts.
 
 ## Project Structure
 
 ```text
-elan-cafe/
+aussie/
 ├── app.py                 # Streamlit entry point (auto-detects frames, 3D models & menu assets)
 ├── index.html             # Custom HTML5 / CSS3 / JS frontend + HTML5 Canvas sequence engine
 ├── requirements.txt       # Python dependencies for Streamlit Community Cloud
@@ -31,7 +31,7 @@ elan-cafe/
 ## Running Locally
 
 ```bash
-cd elan-cafe
+cd aussie
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -40,6 +40,6 @@ streamlit run app.py
 
 - **Repository**: `Mohammed-Ikram-2077/aiml-projects`
 - **Branch**: `main`
-- **Main file path**: `elan-cafe/app.py`
+- **Main file path**: `aussie/app.py`
 
 > **Note**: Ordering, shopping bag checkout, café address, and opening hours in this site are editable demonstration placeholders unless connected to a live backend.
