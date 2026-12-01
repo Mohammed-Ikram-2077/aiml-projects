@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Élan Café — Signature S'mores Iced Latte &amp; Specialty Craft</title>
+  <meta name="description" content="Élan Café — A luxury specialty café experience featuring our signature S'mores Iced Latte, handcrafted coffees, gourmet burgers, and artisan desserts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-espresso: #100A07;
+      --bg-roasted: #21150F;
+      --bg-chocolate: #43271A;
+      --accent-caramel: #B77942;
+      --accent-champagne: #D6A56B;
+      --text-cream: #F5E6D3;
+      --text-ivory: #FFF8EF;
+      --text-muted: rgba(245, 230, 211, 0.68);
+      --text-subtle: rgba(245, 230, 211, 0.45);
+      --glass-surface: rgba(22, 13, 9, 0.72);
+      --glass-card: rgba(33, 21, 15, 0.62);
+      --border-hairline: rgba(214, 165, 107, 0.16);
+      --border-hover: rgba(214, 165, 107, 0.42);
+      --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      --font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --nav-height: 64px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-width: 1280px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-espresso);
+      color: var(--text-ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-espresso);
+      color: var(--text-ivory);
+      line-height: 1.6;
+      overflow-x: clip;
+      position: relative;
+    }
+
+    /* Subtle cinema film grain overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent-champagne);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==================== NAVIGATION BAR ==================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 100;
+      background: rgba(16, 10, 7, 0.72);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border-bottom: 1px solid rgba(214, 165, 107, 0.14);
+      transition: background 0.4s var(--ease-apple), border-color 0.4s var(--ease-apple);
+    }
+
+    .navbar.scrolled {
+      background: rgba(16, 10, 7, 0.88);
+      border-bottom-color: rgba(214, 165, 107, 0.22);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-ivory);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-champagne), var(--accent-caramel));
+      box-shadow: 0 0 12px rgba(214, 165, 107, 0.75);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.84rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      padding: 6px 2px;
+      transition: color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--accent-caramel), var(--accent-champagne));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.35s var(--ease-apple);
+      border-radius: 2px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-ivory);
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-order-nav {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent-champagne), var(--accent-caramel));
+      color: var(--bg-espresso);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
+      box-shadow: 0 4px 18px rgba(183, 121, 66, 0.25);
+      white-space: nowrap;
+    }
+
+    .btn-order-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(214, 165, 107, 0.38);
+    }
+
+    .bag-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245, 230, 211, 0.06);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-ivory);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+    }
+
+    .bag-btn:hover {
+      background: rgba(214, 165, 107, 0.14);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .bag-count {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent-champagne);
+      color: var(--bg-espresso);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s var(--ease-apple);
+    }
+
+    .bag-count.pulse {
+      transform: scale(1.28);
+    }
+
+    .hamburger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245, 230, 211, 0.06);
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* Mobile Drawer Menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(16, 10, 7, 0.96);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.38s var(--ease-apple);
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      color: var(--text-cream);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--accent-champagne);
+      transform: translateX(4px);
+    }
+
+    /* ==================== SCROLLYTELLING HERO + SEQUENCE ==================== */
+    .scrolly-section {
+      position: relative;
+      height: 400vh;
+      width: 100%;
+      background: var(--bg-espresso);
+    }
+
+    .sticky-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 62% 58% at 50% 52%, rgba(183, 121, 66, 0.16) 0%, rgba(67, 39, 26, 0.16) 38%, rgba(16, 10, 7, 0.95) 75%, var(--bg-espresso) 100%);
+    }
+
+    #latte-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Soft ambient ring glow behind the beverage */
+    .stage-halo {
+      position: absolute;
+      width: min(62vw, 560px);
+      height: min(62vw, 560px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214, 165, 107, 0.14) 0%, rgba(183, 121, 66, 0.05) 45%, transparent 72%);
+      filter: blur(42px);
+      z-index: 1;
+      pointer-events: none;
+      transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+    }
+
+    /* Optional 3D model-viewer layer (shown only if GLB/GLTF provided) */
+    .model-viewer-wrap {
+      position: absolute;
+      inset: var(--nav-height) 0 0 0;
+      z-index: 14;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(33, 21, 15, 0.92), var(--bg-espresso) 78%);
+    }
+
+    .model-viewer-wrap.active {
+      display: flex;
+    }
+
+    .model-toggle-btn {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hover);
+      color: var(--accent-champagne);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .model-toggle-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Story Overlays Container */
+    .story-layers {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      pointer-events: none;
+    }
+
+    .story-panel {
+      position: absolute;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s var(--ease-apple), transform 0.65s var(--ease-apple);
+      pointer-events: none;
+      max-width: 420px;
+      padding: 0 28px;
+    }
+
+    .story-panel.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Stage positioning around the central vertical beverage */
+    .story-panel[data-stage="1"] {
+      left: 28px;
+      top: 50%;
+      transform: translateY(calc(-50% + 22px));
+    }
+    .story-panel[data-stage="1"].active {
+      transform: translateY(-50%);
+    }
+
+    .story-panel[data-stage="2"] {
+      right: 48px;
+      top: 50%;
+      transform: translateY(calc(-50% + 22px));
+      text-align: right;
+    }
+    .story-panel[data-stage="2"].active {
+      transform: translateY(-50%);
+    }
+
+    .story-panel[data-stage="3"] {
+      left: 28px;
+      top: 46%;
+      transform: translateY(calc(-50% + 22px));
+    }
+    .story-panel[data-stage="3"].active {
+      transform: translateY(-50%);
+    }
+
+    .story-panel[data-stage="4"] {
+      right: 48px;
+      top: 48%;
+      transform: translateY(calc(-50% + 22px));
+      text-align: right;
+    }
+    .story-panel[data-stage="4"].active {
+      transform: translateY(-50%);
+    }
+
+    .story-panel[data-stage="5"] {
+      left: 28px;
+      top: 50%;
+      transform: translateY(calc(-50% + 22px));
+    }
+    .story-panel[data-stage="5"].active {
+      transform: translateY(-50%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+      margin-bottom: 14px;
+    }
+
+    .story-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--text-ivory);
+      margin-bottom: 14px;
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+    }
+
+    .story-subtitle {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+      font-style: italic;
+      color: var(--accent-champagne);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .story-copy {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-cream);
+      opacity: 0.88;
+      margin-bottom: 24px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent-champagne), var(--accent-caramel));
+      color: var(--bg-espresso);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      box-shadow: 0 10px 30px rgba(183, 121, 66, 0.3);
+      transition: transform 0.32s var(--ease-apple), box-shadow 0.32s var(--ease-apple);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(214, 165, 107, 0.42);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 230, 211, 0.07);
+      border: 1px solid rgba(214, 165, 107, 0.32);
+      backdrop-filter: blur(14px);
+      color: var(--text-ivory);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-apple);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(214, 165, 107, 0.16);
+      border-color: var(--accent-champagne);
+      transform: translateY(-2px);
+    }
+
+    /* Desktop Ingredient Telemetry Callouts */
+    .ingredient-pins {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    .pin {
+      position: absolute;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateX(0) scale(0.95);
+      transition: opacity 0.45s var(--ease-apple), transform 0.45s var(--ease-apple);
+    }
+
+    .pin.visible {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    .pin-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-champagne);
+      box-shadow: 0 0 0 4px rgba(214, 165, 107, 0.18), 0 0 16px rgba(214, 165, 107, 0.9);
+      flex-shrink: 0;
+    }
+
+    .pin-line {
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(214, 165, 107, 0.7), rgba(214, 165, 107, 0.12));
+    }
+
+    .pin-label {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 10, 7, 0.72);
+      border: 1px solid rgba(214, 165, 107, 0.24);
+      backdrop-filter: blur(12px);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-cream);
+      white-space: nowrap;
+    }
+
+    .pin-marshmallow { top: 20%; margin-left: 110px; }
+    .pin-graham { top: 31%; margin-left: -310px; flex-direction: row-reverse; }
+    .pin-graham .pin-line { background: linear-gradient(270deg, rgba(214, 165, 107, 0.7), rgba(214, 165, 107, 0.12)); }
+    .pin-chocolate { top: 41%; margin-left: 120px; }
+    .pin-ice { top: 53%; margin-left: -290px; flex-direction: row-reverse; }
+    .pin-ice .pin-line { background: linear-gradient(270deg, rgba(214, 165, 107, 0.7), rgba(214, 165, 107, 0.12)); }
+    .pin-espresso { top: 65%; margin-left: 118px; }
+    .pin-milk { top: 76%; margin-left: -285px; flex-direction: row-reverse; }
+    .pin-milk .pin-line { background: linear-gradient(270deg, rgba(214, 165, 107, 0.7), rgba(214, 165, 107, 0.12)); }
+
+    /* Scroll Stage Rail */
+    .stage-rail {
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(245, 230, 211, 0.25);
+      border: 1px solid rgba(214, 165, 107, 0.35);
+      transition: all 0.35s var(--ease-apple);
+      position: relative;
+    }
+
+    .stage-dot.active {
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent-champagne);
+      border-color: var(--accent-champagne);
+      box-shadow: 0 0 12px rgba(214, 165, 107, 0.6);
+    }
+
+    /* Scroll Cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .scroll-cue.hidden {
+      opacity: 0;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(to bottom, var(--accent-champagne), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(0.6); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* Fallback Indicator (shown subtly only when 2-image fallback is active) */
+    .sequence-badge {
+      position: absolute;
+      bottom: 22px;
+      right: 24px;
+      z-index: 18;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 10, 7, 0.76);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      display: none;
+    }
+
+    .sequence-badge.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==================== SHARED SECTION CHROME ==================== */
+    .section {
+      position: relative;
+      padding: 112px 28px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-divider {
+      height: 1px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent, rgba(214, 165, 107, 0.22), transparent);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--text-ivory);
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(33, 21, 15, 0.75);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .filter-pill {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.28s var(--ease-apple);
+    }
+
+    .filter-pill:hover {
+      color: var(--text-ivory);
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, var(--accent-champagne), var(--accent-caramel));
+      color: var(--bg-espresso);
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(183, 121, 66, 0.25);
+    }
+
+    /* ==================== PRODUCT GRIDS & CARDS ==================== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .burgers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .sides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .product-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(165deg, rgba(38, 24, 17, 0.78) 0%, rgba(16, 10, 7, 0.92) 100%);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      transition: transform 0.45s var(--ease-apple), border-color 0.45s var(--ease-apple), box-shadow 0.45s var(--ease-apple);
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .product-card.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.55), 0 0 40px rgba(183, 121, 66, 0.12);
+    }
+
+    .product-card.hidden-filter {
+      display: none;
+    }
+
+    /* Signature Spotlight Card */
+    .product-card.featured {
+      grid-column: span 2;
+      flex-direction: row;
+      background:
+        radial-gradient(circle at 25% 50%, rgba(183, 121, 66, 0.18), transparent 62%),
+        linear-gradient(145deg, rgba(46, 28, 19, 0.88) 0%, rgba(16, 10, 7, 0.96) 100%);
+      border-color: rgba(214, 165, 107, 0.34);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(67, 39, 26, 0.35), var(--bg-espresso) 85%);
+      flex-shrink: 0;
+    }
+
+    .product-card.featured .product-media {
+      width: 46%;
+      aspect-ratio: auto;
+      min-height: 360px;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-apple), filter 0.5s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.06) translateY(-4px);
+    }
+
+    .product-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(16, 10, 7, 0.72) 0%, transparent 42%);
+      pointer-events: none;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 10, 7, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(214, 165, 107, 0.35);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+    }
+
+    .product-body {
+      padding: 24px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 18px;
+    }
+
+    .product-card.featured .product-body {
+      padding: 36px;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--text-ivory);
+      line-height: 1.25;
+    }
+
+    .product-card.featured .product-name {
+      font-size: 1.95rem;
+    }
+
+    .product-price {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent-champagne);
+      white-space: nowrap;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .product-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .note-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(214, 165, 107, 0.08);
+      border: 1px solid rgba(214, 165, 107, 0.16);
+      color: var(--text-cream);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .btn-add {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 230, 211, 0.07);
+      border: 1px solid rgba(214, 165, 107, 0.28);
+      color: var(--text-ivory);
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.3s var(--ease-apple);
+    }
+
+    .btn-add:hover {
+      background: linear-gradient(135deg, var(--accent-champagne), var(--accent-caramel));
+      border-color: transparent;
+      color: var(--bg-espresso);
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(183, 121, 66, 0.3);
+    }
+
+    .product-card.featured .btn-add {
+      background: linear-gradient(135deg, var(--accent-champagne), var(--accent-caramel));
+      border-color: transparent;
+      color: var(--bg-espresso);
+      font-weight: 600;
+      max-width: 240px;
+    }
+
+    /* Burger section subtle warm ambient surface */
+    .burgers-wrap {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(67, 39, 26, 0.22), transparent 70%);
+    }
+
+    .sample-note {
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== OUR STORY ==================== */
+    .story-section {
+      padding: 120px 28px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .story-image-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      aspect-ratio: 16 / 11;
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .story-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s var(--ease-apple);
+    }
+
+    .story-image-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .story-image-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(16, 10, 7, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    .story-editorial-copy {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-cream);
+      opacity: 0.86;
+      margin-bottom: 20px;
+    }
+
+    .story-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .pillar-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--accent-champagne);
+      margin-bottom: 4px;
+    }
+
+    .pillar-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ==================== VISIT US & FOOTER ==================== */
+    .visit-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: linear-gradient(180deg, rgba(22, 13, 9, 0.5) 0%, #0A0604 100%);
+      padding: 88px 28px 44px;
+    }
+
+    .visit-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .footer-heading {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+      margin-bottom: 16px;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-list a:hover {
+      color: var(--text-ivory);
+    }
+
+    .placeholder-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(214, 165, 107, 0.08);
+      border: 1px dashed rgba(214, 165, 107, 0.25);
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+    }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+    }
+
+    /* ==================== SHOPPING BAG DRAWER ==================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: rgba(8, 5, 3, 0.72);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-apple);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(430px, 100vw);
+      z-index: 200;
+      background: linear-gradient(175deg, #1A100B 0%, #100A07 100%);
+      border-left: 1px solid var(--border-hairline);
+      box-shadow: -24px 0 70px rgba(0, 0, 0, 0.75);
+      transform: translateX(100%);
+      transition: transform 0.42s var(--ease-apple);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 24px 26px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245, 230, 211, 0.06);
+      border: 1px solid var(--border-hairline);
+      font-size: 1.15rem;
+      color: var(--text-cream);
+      transition: background 0.25s ease;
+    }
+
+    .icon-close:hover {
+      background: rgba(214, 165, 107, 0.16);
+    }
+
+    .demo-banner {
+      margin: 14px 24px 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(183, 121, 66, 0.12);
+      border: 1px solid rgba(214, 165, 107, 0.25);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--text-cream);
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bag-empty {
+      margin: auto 0;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+    }
+
+    .bag-empty h4 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--text-ivory);
+      margin-bottom: 8px;
+    }
+
+    .bag-item {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(33, 21, 15, 0.58);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .bag-item-img {
+      width: 64px;
+      height: 76px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--bg-espresso);
+    }
+
+    .bag-item-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--text-ivory);
+      margin-bottom: 3px;
+    }
+
+    .bag-item-price {
+      font-size: 0.84rem;
+      color: var(--accent-champagne);
+      margin-bottom: 8px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 10, 7, 0.75);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .qty-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--text-cream);
+      transition: background 0.2s ease;
+    }
+
+    .qty-btn:hover {
+      background: rgba(214, 165, 107, 0.22);
+    }
+
+    .remove-btn {
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+      padding: 4px 8px;
+      transition: color 0.2s ease;
+    }
+
+    .remove-btn:hover {
+      color: #F29C8A;
+    }
+
+    .drawer-footer {
+      padding: 22px 26px 26px;
+      border-top: 1px solid var(--border-hairline);
+      background: rgba(16, 10, 7, 0.9);
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .subtotal-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .subtotal-value {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text-ivory);
+    }
+
+    .checkout-note {
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+      margin-bottom: 16px;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent-champagne), var(--accent-caramel));
+      color: var(--bg-espresso);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn-checkout:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-checkout:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .order-confirm {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(94, 168, 122, 0.14);
+      border: 1px solid rgba(130, 206, 158, 0.35);
+      font-size: 0.8rem;
+      color: #D9F5E3;
+      display: none;
+    }
+
+    .order-confirm.visible {
+      display: block;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      z-index: 220;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: rgba(24, 15, 10, 0.92);
+      border: 1px solid rgba(214, 165, 107, 0.4);
+      backdrop-filter: blur(16px);
+      color: var(--text-ivory);
+      font-size: 0.85rem;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s var(--ease-apple);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 1080px) {
+      .menu-grid, .burgers-grid, .sides-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .product-card.featured {
+        grid-column: span 2;
+      }
+      .ingredient-pins {
+        display: none;
+      }
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .visit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links, .btn-order-nav {
+        display: none;
+      }
+      .hamburger {
+        display: inline-flex;
+      }
+      /* Mobile storytelling overlays sit cleanly over subtle bottom dark gradient scrim */
+      .story-panel[data-stage] {
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        bottom: 44px;
+        max-width: 100%;
+        width: 100%;
+        text-align: center !important;
+        padding: 28px 24px 24px;
+        background: linear-gradient(to top, rgba(16, 10, 7, 0.94) 15%, rgba(16, 10, 7, 0.68) 68%, transparent 100%);
+        transform: translateY(20px) !important;
+      }
+      .story-panel[data-stage].active {
+        transform: translateY(0) !important;
+      }
+      .story-panel .cta-row {
+        justify-content: center;
+      }
+      .stage-rail {
+        right: 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        padding: 0 18px;
+      }
+      .section, .story-section {
+        padding: 76px 18px;
+      }
+      .menu-grid, .burgers-grid, .sides-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-card.featured {
+        grid-column: span 1;
+        flex-direction: column;
+      }
+      .product-card.featured .product-media {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        min-height: auto;
+      }
+      .product-card.featured .product-body {
+        padding: 24px;
+      }
+      .visit-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .product-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero-anchor" class="brand-mark" aria-label="Élan Café Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Élan Café</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#hero-anchor" class="nav-link active" data-nav="hero-anchor">Home</a></li>
+          <li><a href="#scrollytelling" class="nav-link" data-nav="scrollytelling">Signature Latte</a></li>
+          <li><a href="#coffee" class="nav-link" data-nav="coffee">Coffee</a></li>
+          <li><a href="#burgers" class="nav-link" data-nav="burgers">Burgers</a></li>
+          <li><a href="#story" class="nav-link" data-nav="story">Our Story</a></li>
+          <li><a href="#visit" class="nav-link" data-nav="visit">Visit Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#coffee" class="btn-order-nav">Order Now</a>
+        <button class="bag-btn" id="open-bag-btn" aria-label="Open shopping bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+        <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="#hero-anchor" class="mobile-nav-link">Home</a>
+    <a href="#scrollytelling" class="mobile-nav-link">Signature Latte</a>
+    <a href="#coffee" class="mobile-nav-link">Coffee</a>
+    <a href="#burgers" class="mobile-nav-link">Burgers</a>
+    <a href="#sides" class="mobile-nav-link">Sides &amp; Desserts</a>
+    <a href="#story" class="mobile-nav-link">Our Story</a>
+    <a href="#visit" class="mobile-nav-link">Visit Us</a>
+    <button class="btn-primary" id="mobile-bag-btn" type="button">View Shopping Bag</button>
+  </div>
+
+  <!-- ==================== HERO + SCROLLYTELLING CANVAS ==================== -->
+  <main>
+    <div id="hero-anchor"></div>
+    <section class="scrolly-section" id="scrollytelling" aria-label="Signature S'mores Iced Latte Interactive Visualization">
+      <div class="sticky-stage">
+        <div class="stage-halo" id="stage-halo" aria-hidden="true"></div>
+        <canvas id="latte-canvas" aria-label="Scroll-linked S'mores Iced Latte craftsmanship animation"></canvas>
+
+        <!-- Optional 3D Model View Container (auto-enabled when GLB/GLTF provided) -->
+        <div class="model-viewer-wrap" id="model-viewer-wrap"></div>
+        <button class="model-toggle-btn" id="model-toggle-btn" type="button">View Interactive 3D Model</button>
+
+        <!-- Ingredient Telemetry Callouts (desktop Stages 2-4) -->
+        <div class="ingredient-pins" aria-hidden="true">
+          <div class="pin pin-marshmallow" data-pin-range="0.42,0.84">
+            <span class="pin-dot"></span><span class="pin-line"></span>
+            <span class="pin-label">Toasted Marshmallow &amp; Glass Straw</span>
+          </div>
+          <div class="pin pin-graham" data-pin-range="0.42,0.84">
+            <span class="pin-dot"></span><span class="pin-line"></span>
+            <span class="pin-label">Golden Graham Crumbs</span>
+          </div>
+          <div class="pin pin-chocolate" data-pin-range="0.40,0.84">
+            <span class="pin-dot"></span><span class="pin-line"></span>
+            <span class="pin-label">Velvety Melted Chocolate</span>
+          </div>
+          <div class="pin pin-ice" data-pin-range="0.34,0.84">
+            <span class="pin-dot"></span><span class="pin-line"></span>
+            <span class="pin-label">Crystal Clear Ice Cubes</span>
+          </div>
+          <div class="pin pin-espresso" data-pin-range="0.16,0.84">
+            <span class="pin-dot"></span><span class="pin-line"></span>
+            <span class="pin-label">Single-Origin Espresso</span>
+          </div>
+          <div class="pin pin-milk" data-pin-range="0.16,0.84">
+            <span class="pin-dot"></span><span class="pin-line"></span>
+            <span class="pin-label">Silky Chilled Milk</span>
+          </div>
+        </div>
+
+        <!-- 5 Storytelling Stages -->
+        <div class="story-layers">
+          <article class="story-panel active" data-stage="1">
+            <span class="eyebrow">Signature Creation</span>
+            <h1 class="story-title">Brewed to Chill.</h1>
+            <p class="story-subtitle">Meet our signature S'mores Iced Latte.</p>
+            <p class="story-copy">Rich espresso, silky milk and toasted marshmallow. A little indulgence in every sip.</p>
+            <div class="cta-row">
+              <a href="#coffee" class="btn-primary">Explore Menu</a>
+              <button class="btn-secondary quick-add-signature" type="button">Add Signature · ₹249</button>
+            </div>
+          </article>
+
+          <article class="story-panel" data-stage="2">
+            <span class="eyebrow">02 · The Foundation</span>
+            <h2 class="story-title">Rich by Nature.</h2>
+            <p class="story-copy">Bold espresso meets silky chilled milk, creating a beautifully balanced coffee experience.</p>
+          </article>
+
+          <article class="story-panel" data-stage="3">
+            <span class="eyebrow">03 · Signature Layers</span>
+            <h2 class="story-title">More Than Just Coffee.</h2>
+            <p class="story-copy">Velvety chocolate. Golden graham crumbs. Toasted marshmallows. Every layer brings something special.</p>
+          </article>
+
+          <article class="story-panel" data-stage="4">
+            <span class="eyebrow">04 · The Craftsmanship</span>
+            <h2 class="story-title">Every Layer Matters.</h2>
+            <p class="story-copy">From the first drop of espresso to the final toasted topping, every detail comes together in harmony.</p>
+          </article>
+
+          <article class="story-panel" data-stage="5">
+            <span class="eyebrow">05 · Reassembled Perfection</span>
+            <h2 class="story-title">Sip the Extraordinary.</h2>
+            <p class="story-subtitle">Your next favourite café moment awaits.</p>
+            <div class="cta-row">
+              <a href="#coffee" class="btn-primary">Explore Our Menu</a>
+              <a href="#coffee" class="btn-secondary">Discover Our Coffee</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Stage Progress Rail -->
+        <div class="stage-rail" aria-label="Animation stage progress">
+          <button class="stage-dot active" data-jump="0.02" aria-label="Stage 1: Introduction"></button>
+          <button class="stage-dot" data-jump="0.28" aria-label="Stage 2: Foundation"></button>
+          <button class="stage-dot" data-jump="0.52" aria-label="Stage 3: Ingredients"></button>
+          <button class="stage-dot" data-jump="0.75" aria-label="Stage 4: Craftsmanship"></button>
+          <button class="stage-dot" data-jump="0.95" aria-label="Stage 5: Reassembly"></button>
+        </div>
+
+        <div class="scroll-cue" id="scroll-cue">
+          <span>Scroll to deconstruct</span>
+          <span class="scroll-line"></span>
+        </div>
+
+        <div class="sequence-badge" id="sequence-badge"></div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== COFFEE MENU ==================== -->
+    <section class="section" id="coffee" aria-labelledby="coffee-heading">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Handcrafted Espresso &amp; Cold Brews</span>
+          <h2 class="section-title" id="coffee-heading">The Coffee Collection.</h2>
+          <p class="section-lead">Small-batch roasted beans pulled with precision, paired with chilled milk, house syrups, and artisan texture.</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter coffee menu">
+          <button class="filter-pill active" data-filter-group="coffee" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-pill" data-filter-group="coffee" data-filter="signature" role="tab" aria-selected="false">Signature</button>
+          <button class="filter-pill" data-filter-group="coffee" data-filter="iced" role="tab" aria-selected="false">Iced</button>
+          <button class="filter-pill" data-filter-group="coffee" data-filter="hot" role="tab" aria-selected="false">Hot</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="coffee-grid"></div>
+      <p class="sample-note">Prices &amp; menu items shown are editable sample selections.</p>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== GOURMET BURGERS ==================== -->
+    <div class="burgers-wrap">
+      <section class="section" id="burgers" aria-labelledby="burgers-heading">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Kitchen &amp; Grill</span>
+            <h2 class="section-title" id="burgers-heading">Beyond the Brew.</h2>
+            <p class="section-lead">Great coffee deserves great food. Toasted golden brioche, seared patties, crisp market greens, and molten aged cheeses.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter burger menu">
+            <button class="filter-pill active" data-filter-group="burgers" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-pill" data-filter-group="burgers" data-filter="veg" role="tab" aria-selected="false">Vegetarian</button>
+            <button class="filter-pill" data-filter-group="burgers" data-filter="grill" role="tab" aria-selected="false">Signature &amp; Grill</button>
+          </div>
+        </div>
+
+        <div class="burgers-grid" id="burgers-grid"></div>
+      </section>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SIDES & DESSERTS ==================== -->
+    <section class="section" id="sides" aria-labelledby="sides-heading">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Pairings &amp; Patisserie</span>
+          <h2 class="section-title" id="sides-heading">Sides &amp; Desserts.</h2>
+          <p class="section-lead">Crisp golden fries and warm, flaky patisserie baked to linger beside your afternoon espresso.</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter sides and desserts">
+          <button class="filter-pill active" data-filter-group="sides" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-pill" data-filter-group="sides" data-filter="savory" role="tab" aria-selected="false">Savory Sides</button>
+          <button class="filter-pill" data-filter-group="sides" data-filter="dessert" role="tab" aria-selected="false">Desserts</button>
+        </div>
+      </div>
+
+      <div class="sides-grid" id="sides-grid"></div>
+      <p class="sample-note">All menu items, descriptions, and prices are editable demonstration content.</p>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== OUR STORY ==================== -->
+    <section class="story-section" id="story" aria-labelledby="story-heading">
+      <div class="story-grid">
+        <div class="story-image-frame">
+          <img id="story-hero-img" src="./assets/story/cafe-story.webp" alt="Warm ambient specialty coffee bar at Élan Café" loading="lazy" />
+        </div>
+
+        <div>
+          <span class="eyebrow">Our Philosophy</span>
+          <h2 class="section-title" id="story-heading">Good Coffee. Great Company.</h2>
+          <p class="story-editorial-copy">
+            Élan Café was envisioned as a quiet refuge from hurried mornings — a warm, tactile space where the aroma of freshly ground espresso meets the unhurried rhythm of good conversation.
+          </p>
+          <p class="story-editorial-copy">
+            Whether you arrive for a toasted S'mores Iced Latte layered with molten chocolate and graham crumble, or stay late over a seared brioche burger and warm chocolate brownie, every plate and pour is prepared with deliberate care.
+          </p>
+
+          <div class="story-pillars">
+            <div>
+              <h3 class="pillar-title">Crafted Layers</h3>
+              <p class="pillar-text">Balanced extraction, chilled micro-textures, and signature toppings assembled fresh to order.</p>
+            </div>
+            <div>
+              <h3 class="pillar-title">Warm Hospitality</h3>
+              <p class="pillar-text">Thoughtful food, ambient acoustic calm, and welcoming tables designed for everyday rituals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VISIT US & FOOTER ==================== -->
+  <footer class="visit-footer" id="visit">
+    <div class="visit-inner">
+      <div class="visit-grid">
+        <div>
+          <div class="brand-mark" style="margin-bottom: 14px;">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>Élan Café</span>
+          </div>
+          <p class="section-lead" style="font-size: 0.9rem;">
+            Specialty coffee, gourmet kitchen craft, and warm café moments. Designed as an interactive showcase and demonstration ordering experience.
+          </p>
+          <span class="placeholder-pill">Demo Experience · Editable Brand &amp; Location Details</span>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-list">
+            <li><a href="#scrollytelling">Signature S'mores Latte</a></li>
+            <li><a href="#coffee">Coffee Menu</a></li>
+            <li><a href="#burgers">Gourmet Burgers</a></li>
+            <li><a href="#sides">Sides &amp; Desserts</a></li>
+            <li><a href="#story">Our Story</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Café Location</h3>
+          <ul class="footer-list">
+            <li>[Editable Café Street Address]</li>
+            <li>[Neighbourhood / City Placeholder]</li>
+            <li>[hello@elan-cafe-demo.example]</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Hours (Placeholder)</h3>
+          <ul class="footer-list">
+            <li>Mon – Fri: [08:00 AM – 10:30 PM]</li>
+            <li>Sat – Sun: [08:30 AM – 11:30 PM]</li>
+            <li><button type="button" id="footer-bag-link" style="color: var(--accent-champagne); text-align: left;">Open Demo Order Bag →</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Élan Café. Interactive Showcase &amp; Demonstration Menu.</span>
+        <span>All ordering &amp; checkout actions are simulated locally (no live payment backend).</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SHOPPING BAG DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawer-title">Your Bag</h2>
+      <button class="icon-close" id="close-bag-btn" aria-label="Close shopping bag">✕</button>
+    </div>
+
+    <div class="demo-banner">
+      <strong>Demo Mode:</strong> Ordering and checkout are demonstration features only. No real charge or external submission occurs.
+    </div>
+
+    <div class="drawer-items" id="drawer-items"></div>
+
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span class="subtotal-label">Estimated Subtotal</span>
+        <span class="subtotal-value" id="bag-subtotal">₹0</span>
+      </div>
+      <p class="checkout-note">Editable sample currency &amp; pricing. Taxes calculated at café counter.</p>
+      <button class="btn-checkout" id="checkout-btn" type="button" disabled>Place Demo Order</button>
+      <div class="order-confirm" id="order-confirm" role="status" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span id="toast-msg">Added to your bag</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Injected by app.py when running in Streamlit, or resolved relative to ./assets in standalone mode
+      const INJECTED = window.__ELAN_ASSETS__ || null;
+
+      function assetUrl(relPath) {
+        if (INJECTED && INJECTED.files && INJECTED.files[relPath]) {
+          return INJECTED.files[relPath];
+        }
+        return './assets/' + relPath;
+      }
+
+      // ==================== MENU DATA (EDITABLE SAMPLE CONTENT) ====================
+      const COFFEE_ITEMS = [
+        {
+          id: 'smores-iced-latte',
+          name: "Signature S'mores Iced Latte",
+          price: 249,
+          category: 'signature',
+          tags: ['Signature', 'Iced'],
+          badge: 'House Signature',
+          featured: true,
+          img: 'latte.webp',
+          notes: ['Toasted Marshmallow', 'Belgian Chocolate', 'Graham Crumble', 'Double Espresso'],
+          desc: 'Our signature showpiece: rich double-shot espresso poured over crystal ice and silky chilled milk, rimmed with velvety dark chocolate, crushed golden graham crackers, and a torch-toasted marshmallow crown.'
+        },
+        {
+          id: 'classic-iced-latte',
+          name: 'Classic Iced Latte',
+          price: 199,
+          category: 'iced',
+          badge: 'Iced',
+          img: 'coffee/classic-iced-latte.webp',
+          desc: 'Velvety espresso pulled over cold micro-filtered milk and crystal-clear ice for a clean, balanced daily ritual.'
+        },
+        {
+          id: 'caramel-iced-latte',
+          name: 'Caramel Iced Latte',
+          price: 229,
+          category: 'iced',
+          badge: 'Iced',
+          img: 'coffee/caramel-iced-latte.webp',
+          desc: 'Slow-simmered golden salted caramel ribboned into chilled espresso and silky milk with cold foam finish.'
+        },
+        {
+          id: 'vanilla-latte',
+          name: 'Vanilla Latte',
+          price: 219,
+          category: 'hot',
+          badge: 'Hot',
+          img: 'coffee/vanilla-latte.webp',
+          desc: 'Steamed milk infused with Madagascar vanilla bean folded into rich espresso with delicate rosetta microfoam.'
+        },
+        {
+          id: 'cappuccino',
+          name: 'Cappuccino',
+          price: 169,
+          category: 'hot',
+          badge: 'Hot',
+          img: 'coffee/cappuccino.webp',
+          desc: 'Traditional equal-parts espresso, steamed milk, and dense glossy microfoam dusted lightly with dark cocoa.'
+        },
+        {
+          id: 'americano',
+          name: 'Americano',
+          price: 149,
+          category: 'hot',
+          badge: 'Hot',
+          img: 'coffee/americano.webp',
+          desc: 'Double-shot single-origin espresso lengthened with hot filtered water, preserving its rich golden crema.'
+        },
+        {
+          id: 'chocolate-mocha',
+          name: 'Chocolate Mocha',
+          price: 219,
+          category: 'hot',
+          badge: 'Indulgent',
+          img: 'coffee/chocolate-mocha.webp',
+          desc: 'Melted Belgian dark chocolate whisked with bold espresso, steamed milk, and dark chocolate curls.'
+        },
+        {
+          id: 'cold-brew',
+          name: 'Cold Brew',
+          price: 189,
+          category: 'iced',
+          badge: '18-Hr Steep',
+          img: 'coffee/cold-brew.webp',
+          desc: 'Coarse-ground specialty beans steeped cold for 18 hours over a hand-carved ice sphere with cocoa-nutty notes.'
+        },
+        {
+          id: 'espresso',
+          name: 'Espresso',
+          price: 129,
+          category: 'hot',
+          badge: 'Pure Shot',
+          img: 'coffee/espresso.webp',
+          desc: 'Syrupy, concentrated double shot crowned with tiger-striped hazelnut crema. Bold, aromatic, unforgettable.'
+        }
+      ];
+
+      const BURGER_ITEMS = [
+        {
+          id: 'classic-veg-burger',
+          name: 'Classic Veg Burger',
+          price: 199,
+          category: 'veg',
+          badge: 'Vegetarian',
+          img: 'burgers/classic-veg-burger.webp',
+          desc: 'Herb-crusted garden patty, melted aged cheddar, crisp butter lettuce, heirloom tomato, and roasted garlic aioli in a toasted brioche bun.'
+        },
+        {
+          id: 'crispy-paneer-burger',
+          name: 'Crispy Paneer Burger',
+          price: 249,
+          category: 'veg',
+          badge: 'Chef Favourite',
+          img: 'burgers/crispy-paneer-burger.webp',
+          desc: 'Golden panko-crusted paneer slab glazed in spiced makhani reduction with crunchy slaw, jalapeños, and melted cheese.'
+        },
+        {
+          id: 'classic-chicken-burger',
+          name: 'Classic Chicken Burger',
+          price: 279,
+          category: 'grill',
+          badge: 'Crisp & Juicy',
+          img: 'burgers/classic-chicken-burger.webp',
+          desc: 'Buttermilk-brined golden chicken fillet, aged cheddar, house dill pickles, crisp romaine, and velvety garlic sauce.'
+        },
+        {
+          id: 'double-cheese-burger',
+          name: 'Double Cheese Burger',
+          price: 299,
+          category: 'grill',
+          badge: 'Double Stack',
+          img: 'burgers/double-cheese-burger.webp',
+          desc: 'Two seared smashed patties layered with double cascading melted cheddar, caramelized onions, and signature house sauce.'
+        },
+        {
+          id: 'smoky-bbq-burger',
+          name: 'Smoky BBQ Burger',
+          price: 299,
+          category: 'grill',
+          badge: 'Smoked',
+          img: 'burgers/smoky-bbq-burger.webp',
+          desc: 'Char-grilled patty brushed with hickory BBQ glaze, crispy golden onion rings, smoked gouda, and crisp greens.'
+        }
+      ];
+
+      const SIDE_ITEMS = [
+        {
+          id: 'french-fries',
+          name: 'French Fries',
+          price: 149,
+          category: 'savory',
+          badge: 'Savory Side',
+          img: 'sides/french-fries.webp',
+          desc: 'Double-cooked golden skin-on fries tossed in flaky sea salt and served with roasted garlic aioli.'
+        },
+        {
+          id: 'peri-peri-fries',
+          name: 'Peri-Peri Fries',
+          price: 169,
+          category: 'savory',
+          badge: 'Spiced',
+          img: 'sides/peri-peri-fries.webp',
+          desc: 'Crisp fries dusted in smoky paprika & peri-peri spice blend paired with creamy chipotle dip.'
+        },
+        {
+          id: 'chocolate-brownies',
+          name: 'Chocolate Brownies',
+          price: 189,
+          category: 'dessert',
+          badge: 'Dessert',
+          img: 'sides/chocolate-brownies.webp',
+          desc: 'Dense, fudgy dark Belgian chocolate brownies with glossy crackle tops, warm chocolate drizzle, and sea salt.'
+        },
+        {
+          id: 'croissants',
+          name: 'Croissants',
+          price: 179,
+          category: 'dessert',
+          badge: 'Viennoiserie',
+          img: 'sides/croissants.webp',
+          desc: 'Crisp, golden laminated butter croissants with delicate honeycomb layers baked fresh for espresso pairing.'
+        },
+        {
+          id: 'chocolate-chip-cookies',
+          name: 'Chocolate Chip Cookies',
+          price: 139,
+          category: 'dessert',
+          badge: 'Warm Bake',
+          img: 'sides/chocolate-chip-cookies.webp',
+          desc: 'Brown-butter cookies studded with pools of melted dark chocolate and a pinch of flaky sea salt.'
+        }
+      ];
+
+      const ALL_ITEMS = [...COFFEE_ITEMS, ...BURGER_ITEMS, ...SIDE_ITEMS];
+
+      // ==================== RENDER MENU CARDS ====================
+      function createCardHTML(item) {
+        const featuredClass = item.featured ? ' featured' : '';
+        const notesHTML = item.notes
+          ? `<div class="product-notes">${item.notes.map(n => `<span class="note-tag">${n}</span>`).join('')}</div>`
+          : '';
+        const filterAttrs = item.tags
+          ? `data-tags="${item.tags.map(t => t.toLowerCase()).join(',')}"`
+          : `data-tags="${item.category}"`;
+
+        return `
+          <article class="product-card${featuredClass}" data-category="${item.category}" ${filterAttrs}>
+            <div class="product-media">
+              <span class="card-badge">${item.badge}</span>
+              <img src="${assetUrl(item.img)}" alt="${item.name}" loading="${item.featured ? 'eager' : 'lazy'}" />
+            </div>
+            <div class="product-body">
+              <div>
+                <div class="product-meta">
+                  <h3 class="product-name">${item.name}</h3>
+                  <span class="product-price">₹${item.price}</span>
+                </div>
+                <p class="product-desc">${item.desc}</p>
+                ${notesHTML}
+              </div>
+              <div class="card-footer">
+                <button class="btn-add" type="button" data-add-id="${item.id}">
+                  <span>Add to Bag</span>
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      document.getElementById('coffee-grid').innerHTML = COFFEE_ITEMS.map(createCardHTML).join('');
+      document.getElementById('burgers-grid').innerHTML = BURGER_ITEMS.map(createCardHTML).join('');
+      document.getElementById('sides-grid').innerHTML = SIDE_ITEMS.map(createCardHTML).join('');
+
+      // Story image resolution
+      const storyImg = document.getElementById('story-hero-img');
+      if (storyImg) storyImg.src = assetUrl('story/cafe-story.webp');
+
+      // ==================== CATEGORY FILTERS ====================
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const group = btn.dataset.filterGroup;
+          const filter = btn.dataset.filter;
+          document.querySelectorAll(`.filter-pill[data-filter-group="${group}"]`).forEach(p => {
+            p.classList.toggle('active', p === btn);
+            p.setAttribute('aria-selected', p === btn ? 'true' : 'false');
+          });
+          const grid = document.getElementById(`${group}-grid`);
+          grid.querySelectorAll('.product-card').forEach(card => {
+            const tags = (card.dataset.tags || '').split(',');
+            const match = filter === 'all' || tags.includes(filter);
+            card.classList.toggle('hidden-filter', !match);
+            if (match) card.classList.add('in-view');
+          });
+        });
+      });
+
+      // ==================== SHOPPING BAG STATE ====================
+      const STORAGE_KEY = 'elan_cafe_bag_v1';
+      let bag = [];
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) bag = JSON.parse(saved);
+      } catch (_) {}
+
+      const bagCountEl = document.getElementById('bag-count');
+      const drawerEl = document.getElementById('bag-drawer');
+      const backdropEl = document.getElementById('drawer-backdrop');
+      const drawerItemsEl = document.getElementById('drawer-items');
+      const subtotalEl = document.getElementById('bag-subtotal');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      const orderConfirmEl = document.getElementById('order-confirm');
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-msg');
+      let toastTimer = null;
+
+      function saveBag() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch (_) {}
+      }
+
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      function renderBag() {
+        const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+        bagCountEl.textContent = totalQty;
+        subtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+        checkoutBtn.disabled = bag.length === 0;
+
+        if (bag.length === 0) {
+          drawerItemsEl.innerHTML = `
+            <div class="bag-empty">
+              <h4>Your bag is empty</h4>
+              <p>Add our signature S'mores Iced Latte, a handcrafted brew, or a gourmet burger to begin.</p>
+            </div>
+          `;
+          return;
+        }
+
+        drawerItemsEl.innerHTML = bag.map(item => `
+          <div class="bag-item">
+            <img class="bag-item-img" src="${assetUrl(item.img)}" alt="${item.name}" />
+            <div>
+              <div class="bag-item-title">${item.name}</div>
+              <div class="bag-item-price">₹${(item.price * item.qty).toLocaleString('en-IN')} <span style="opacity:0.55;font-size:0.75rem;">(₹${item.price} each)</span></div>
+              <div class="qty-controls">
+                <button class="qty-btn" type="button" data-qty-delta="-1" data-item-id="${item.id}" aria-label="Decrease quantity">−</button>
+                <span style="font-size:0.84rem;min-width:16px;text-align:center;">${item.qty}</span>
+                <button class="qty-btn" type="button" data-qty-delta="1" data-item-id="${item.id}" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <button class="remove-btn" type="button" data-remove-id="${item.id}" aria-label="Remove ${item.name}">Remove</button>
+          </div>
+        `).join('');
+      }
+
+      function addToBag(itemId) {
+        const found = ALL_ITEMS.find(x => x.id === itemId);
+        if (!found) return;
+        const existing = bag.find(x => x.id === itemId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          bag.push({ id: found.id, name: found.name, price: found.price, img: found.img, qty: 1 });
+        }
+        orderConfirmEl.classList.remove('visible');
+        saveBag();
+        renderBag();
+        bagCountEl.classList.add('pulse');
+        setTimeout(() => bagCountEl.classList.remove('pulse'), 260);
+        showToast(`Added ${found.name} to bag`);
+      }
+
+      document.addEventListener('click', (e) => {
+        const addBtn = e.target.closest('[data-add-id]');
+        if (addBtn) {
+          addToBag(addBtn.dataset.addId);
+          return;
+        }
+        if (e.target.closest('.quick-add-signature')) {
+          addToBag('smores-iced-latte');
+          return;
+        }
+        const qtyBtn = e.target.closest('[data-qty-delta]');
+        if (qtyBtn) {
+          const id = qtyBtn.dataset.itemId;
+          const delta = parseInt(qtyBtn.dataset.qtyDelta, 10);
+          const item = bag.find(x => x.id === id);
+          if (item) {
+            item.qty += delta;
+            if (item.qty <= 0) bag = bag.filter(x => x.id !== id);
+            saveBag();
+            renderBag();
+          }
+          return;
+        }
+        const remBtn = e.target.closest('[data-remove-id]');
+        if (remBtn) {
+          bag = bag.filter(x => x.id !== remBtn.dataset.removeId);
+          saveBag();
+          renderBag();
+        }
+      });
+
+      function openBag() {
+        drawerEl.classList.add('open');
+        backdropEl.classList.add('open');
+        backdropEl.setAttribute('aria-hidden', 'false');
+        document.getElementById('close-bag-btn').focus();
+      }
+
+      function closeBag() {
+        drawerEl.classList.remove('open');
+        backdropEl.classList.remove('open');
+        backdropEl.setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('open-bag-btn').addEventListener('click', openBag);
+      document.getElementById('footer-bag-link').addEventListener('click', openBag);
+      document.getElementById('close-bag-btn').addEventListener('click', closeBag);
+      backdropEl.addEventListener('click', closeBag);
+
+      checkoutBtn.addEventListener('click', () => {
+        const count = bag.reduce((s, i) => s + i.qty, 0);
+        const total = bag.reduce((s, i) => s + i.price * i.qty, 0);
+        const orderCode = 'ELAN-' + Math.floor(1000 + Math.random() * 9000);
+        orderConfirmEl.innerHTML = `<strong>Demo Order Confirmed (${orderCode})</strong><br/>${count} item(s) · Total ₹${total.toLocaleString('en-IN')}. Simulated confirmation only.`;
+        orderConfirmEl.classList.add('visible');
+        bag = [];
+        saveBag();
+        renderBag();
+      });
+
+      renderBag();
+
+      // ==================== MOBILE NAVIGATION ====================
+      const mobileMenu = document.getElementById('mobile-menu');
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      function toggleMobileMenu(forceState) {
+        const next = typeof forceState === 'boolean' ? forceState : !mobileMenu.classList.contains('open');
+        mobileMenu.classList.toggle('open', next);
+        mobileMenu.setAttribute('aria-hidden', String(!next));
+        hamburgerBtn.setAttribute('aria-expanded', String(next));
+      }
+      hamburgerBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(false));
+      });
+      document.getElementById('mobile-bag-btn').addEventListener('click', () => {
+        toggleMobileMenu(false);
+        openBag();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (drawerEl.classList.contains('open')) closeBag();
+          if (mobileMenu.classList.contains('open')) toggleMobileMenu(false);
+        }
+      });
+
+      // ==================== SCROLL-REVEAL & NAV ACTIVE STATE ====================
+      const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('in-view'), Math.min(idx * 55, 220));
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.product-card').forEach(card => cardObserver.observe(card));
+
+      const navSections = ['hero-anchor', 'scrollytelling', 'coffee', 'burgers', 'story', 'visit'];
+      const navLinks = document.querySelectorAll('.nav-link');
+      function updateActiveNav() {
+        const scrollTop = window.scrollY;
+        document.getElementById('navbar').classList.toggle('scrolled', scrollTop > 28);
+        let activeId = 'hero-anchor';
+        if (scrollTop > window.innerHeight * 0.35) activeId = 'scrollytelling';
+        for (const id of ['coffee', 'burgers', 'story', 'visit']) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.38) {
+            activeId = id;
+          }
+        }
+        navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === activeId));
+      }
+
+      // ==================== SCROLL-LINKED CANVAS SEQUENCE ENGINE ====================
+      const canvas = document.getElementById('latte-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const scrollyEl = document.getElementById('scrollytelling');
+      const scrollCueEl = document.getElementById('scroll-cue');
+      const seqBadgeEl = document.getElementById('sequence-badge');
+      const stageHaloEl = document.getElementById('stage-halo');
+      const stagePanels = document.querySelectorAll('.story-panel');
+      const stageDots = document.querySelectorAll('.stage-dot');
+      const pinEls = document.querySelectorAll('.pin');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let frameSources = [];
+      let loadedFrames = [];
+      let fallbackAssembledImg = null;
+      let fallbackExplodedImg = null;
+      let useFallback = false;
+      let sequenceReturnsToStart = false;
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let lastRenderedKey = '';
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || window.innerWidth;
+        const h = canvas.clientHeight || window.innerHeight;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          lastRenderedKey = '';
+        }
+      }
+
+      function drawImageSeamless(img, alpha, scaleBoost, yOffsetPx) {
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+        const cw = canvas.width;
+        const ch = canvas.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const navPad = 54 * dpr;
+
+        const availH = (ch - navPad) * (window.innerWidth <= 860 ? 0.78 : 0.94);
+        const availW = cw * (window.innerWidth <= 860 ? 0.96 : 0.72);
+        const imgAspect = img.naturalWidth / img.naturalHeight;
+
+        let drawH = availH * scaleBoost;
+        let drawW = drawH * imgAspect;
+        if (drawW > availW) {
+          drawW = availW;
+          drawH = drawW / imgAspect;
+        }
+
+        const dx = (cw - drawW) * 0.5;
+        const dy = navPad * 0.55 + (ch - navPad * 0.55 - drawH) * 0.5 + (yOffsetPx || 0) * dpr;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(img, dx, dy, drawW, drawH);
+
+        // Soft edge feathering into #100A07 so portrait frames melt seamlessly on any aspect ratio
+        const edgeX = drawW * 0.14;
+        const leftGrad = ctx.createLinearGradient(dx, 0, dx + edgeX, 0);
+        leftGrad.addColorStop(0, '#100A07');
+        leftGrad.addColorStop(1, 'rgba(16, 10, 7, 0)');
+        ctx.fillStyle = leftGrad;
+        ctx.fillRect(dx - 2, dy - 2, edgeX + 2, drawH + 4);
+
+        const rightGrad = ctx.createLinearGradient(dx + drawW, 0, dx + drawW - edgeX, 0);
+        rightGrad.addColorStop(0, '#100A07');
+        rightGrad.addColorStop(1, 'rgba(16, 10, 7, 0)');
+        ctx.fillStyle = rightGrad;
+        ctx.fillRect(dx + drawW - edgeX, dy - 2, edgeX + 2, drawH + 4);
+
+        const topGrad = ctx.createLinearGradient(0, dy, 0, dy + drawH * 0.08);
+        topGrad.addColorStop(0, '#100A07');
+        topGrad.addColorStop(1, 'rgba(16, 10, 7, 0)');
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(dx - 2, dy - 2, drawW + 4, drawH * 0.08 + 2);
+
+        const botGrad = ctx.createLinearGradient(0, dy + drawH, 0, dy + drawH - drawH * 0.07);
+        botGrad.addColorStop(0, '#100A07');
+        botGrad.addColorStop(1, 'rgba(16, 10, 7, 0)');
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(dx - 2, dy + drawH - drawH * 0.07, drawW + 4, drawH * 0.07 + 2);
+        ctx.restore();
+      }
+
+      // Compute frame index from scroll progress [0..1]:
+      // Automatically handles both forward-only sequences (reversing cleanly during 85%..100% reassembly)
+      // and full forward+reassembly sequences if supplied later.
+      function progressToFrameIndex(p, totalFrames) {
+        if (totalFrames <= 1) return 0;
+        if (sequenceReturnsToStart) {
+          return Math.min(totalFrames - 1, Math.max(0, Math.round(p * (totalFrames - 1))));
+        }
+        // Forward explosion across 0.00 -> 0.80, hold peak 0.80 -> 0.85, graceful reassembly 0.85 -> 1.00
+        let norm;
+        if (p <= 0.80) {
+          norm = p / 0.80;
+        } else if (p <= 0.85) {
+          norm = 1.0;
+        } else {
+          norm = 1.0 - ((p - 0.85) / 0.15);
+        }
+        // Ease in-out slight curve for velvety acceleration
+        const eased = norm < 0.5 ? 2 * norm * norm : 1 - Math.pow(-2 * norm + 2, 2) / 2;
+        return Math.min(totalFrames - 1, Math.max(0, Math.round(eased * (totalFrames - 1))));
+      }
+
+      function updateStoryUI(p) {
+        let stage = 1;
+        if (p >= 0.85) stage = 5;
+        else if (p >= 0.65) stage = 4;
+        else if (p >= 0.40) stage = 3;
+        else if (p >= 0.15) stage = 2;
+
+        stagePanels.forEach(panel => {
+          panel.classList.toggle('active', Number(panel.dataset.stage) === stage);
+        });
+
+        stageDots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx + 1 === stage);
+        });
+
+        scrollCueEl.classList.toggle('hidden', p > 0.05);
+
+        pinEls.forEach(pin => {
+          const [minR, maxR] = pin.dataset.pinRange.split(',').map(Number);
+          pin.classList.toggle('visible', p >= minR && p <= maxR);
+        });
+
+        const glowScale = 1 + Math.sin(p * Math.PI) * 0.18;
+        stageHaloEl.style.transform = `scale(${glowScale.toFixed(3)})`;
+      }
+
+      function renderFrame(p) {
+        resizeCanvas();
+        const cw = canvas.width;
+        const ch = canvas.height;
+
+        if (!useFallback && loadedFrames.length > 0) {
+          const idx = progressToFrameIndex(p, loadedFrames.length);
+          const renderKey = `f:${idx}:${cw}x${ch}`;
+          if (renderKey === lastRenderedKey) return;
+
+          // Find nearest ready frame while preloading
+          let img = loadedFrames[idx];
+          if (!img || !img.complete || img.naturalWidth === 0) {
+            for (let offset = 1; offset < loadedFrames.length; offset++) {
+              const cand = loadedFrames[idx - offset] || loadedFrames[idx + offset];
+              if (cand && cand.complete && cand.naturalWidth > 0) {
+                img = cand;
+                break;
+              }
+            }
+          }
+          if (!img || !img.complete || img.naturalWidth === 0) return;
+
+          ctx.fillStyle = '#100A07';
+          ctx.fillRect(0, 0, cw, ch);
+          const subtleScale = 1 + Math.sin(p * Math.PI) * 0.025;
+          drawImageSeamless(img, 1, subtleScale, 0);
+          lastRenderedKey = renderKey;
+        } else {
+          // Graceful two-image scroll fallback
+          const renderKey = `fb:${Math.round(p * 300)}:${cw}x${ch}`;
+          if (renderKey === lastRenderedKey) return;
+          ctx.fillStyle = '#100A07';
+          ctx.fillRect(0, 0, cw, ch);
+
+          let blend;
+          if (p <= 0.78) blend = Math.min(1, Math.max(0, (p - 0.10) / 0.62));
+          else if (p <= 0.85) blend = 1;
+          else blend = 1 - Math.min(1, Math.max(0, (p - 0.85) / 0.15));
+
+          if (fallbackAssembledImg && fallbackAssembledImg.complete) {
+            drawImageSeamless(fallbackAssembledImg, 1 - blend, 1 + blend * 0.03, 0);
+          }
+          if (fallbackExplodedImg && fallbackExplodedImg.complete && blend > 0.01) {
+            drawImageSeamless(fallbackExplodedImg, blend, 0.98 + blend * 0.04, (1 - blend) * 18);
+          }
+          lastRenderedKey = renderKey;
+        }
+      }
+
+      function computeScrollProgress() {
+        const rect = scrollyEl.getBoundingClientRect();
+        const scrollable = Math.max(1, scrollyEl.offsetHeight - window.innerHeight);
+        const scrolled = Math.min(scrollable, Math.max(0, -rect.top));
+        targetProgress = scrolled / scrollable;
+      }
+
+      function tick() {
+        const ease = prefersReducedMotion ? 1 : 0.14;
+        currentProgress += (targetProgress - currentProgress) * ease;
+        if (Math.abs(targetProgress - currentProgress) < 0.0004) {
+          currentProgress = targetProgress;
+        }
+        renderFrame(currentProgress);
+        updateStoryUI(currentProgress);
+        requestAnimationFrame(tick);
+      }
+
+      // Stage rail jump buttons
+      stageDots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          const jumpP = parseFloat(dot.dataset.jump);
+          const top = scrollyEl.offsetTop + jumpP * (scrollyEl.offsetHeight - window.innerHeight);
+          window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+      });
+
+      // Check whether first & last frames look identical (for custom full-loop sequences)
+      function checkSequenceLoopType(firstImg, lastImg) {
+        try {
+          if (!firstImg || !lastImg || !firstImg.complete || !lastImg.complete) return;
+          const probe = document.createElement('canvas');
+          probe.width = 24;
+          probe.height = 42;
+          const pctx = probe.getContext('2d');
+          pctx.drawImage(firstImg, 0, 0, 24, 42);
+          const a = pctx.getImageData(0, 0, 24, 42).data;
+          pctx.clearRect(0, 0, 24, 42);
+          pctx.drawImage(lastImg, 0, 0, 24, 42);
+          const b = pctx.getImageData(0, 0, 24, 42).data;
+          let diff = 0;
+          for (let i = 0; i < a.length; i += 4) {
+            diff += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+          }
+          const avgDiff = diff / (24 * 42 * 3);
+          sequenceReturnsToStart = avgDiff < 6.0;
+        } catch (_) {
+          sequenceReturnsToStart = false;
+        }
+      }
+
+      function initFallbackImages() {
+        useFallback = true;
+        fallbackAssembledImg = new Image();
+        fallbackExplodedImg = new Image();
+        fallbackAssembledImg.onload = () => { lastRenderedKey = ''; };
+        fallbackExplodedImg.onload = () => { lastRenderedKey = ''; };
+        fallbackAssembledImg.src = assetUrl('latte.webp');
+        fallbackExplodedImg.src = assetUrl('exploded.webp');
+        seqBadgeEl.textContent = 'Two-Image Scroll Mode Active';
+        seqBadgeEl.classList.add('visible');
+      }
+
+      function preloadSequence(sources) {
+        if (!sources || sources.length === 0) {
+          initFallbackImages();
+          return;
+        }
+        frameSources = sources;
+        loadedFrames = new Array(sources.length);
+
+        // Preload key anchor frames first, then progressive batching for instant startup
+        const priorityIndices = [0, sources.length - 1, Math.floor(sources.length * 0.5), Math.floor(sources.length * 0.25), Math.floor(sources.length * 0.75)];
+        const ordered = [...new Set([...priorityIndices, ...sources.map((_, i) => i)])];
+
+        let readyCount = 0;
+        let failedCount = 0;
+
+        ordered.forEach((idx, orderPos) => {
+          setTimeout(() => {
+            const img = new Image();
+            img.onload = () => {
+              readyCount++;
+              if (idx === 0) lastRenderedKey = '';
+              if (loadedFrames[0] && loadedFrames[0].complete && loadedFrames[sources.length - 1] && loadedFrames[sources.length - 1].complete) {
+                checkSequenceLoopType(loadedFrames[0], loadedFrames[sources.length - 1]);
+              }
+            };
+            img.onerror = () => {
+              failedCount++;
+              if (failedCount === sources.length) initFallbackImages();
+            };
+            img.src = sources[idx];
+            loadedFrames[idx] = img;
+          }, orderPos < 6 ? 0 : Math.floor(orderPos / 4) * 18);
+        });
+      }
+
+      async function discoverAssetsAndStart() {
+        // 1. Streamlit injected manifest
+        if (INJECTED && Array.isArray(INJECTED.frames) && INJECTED.frames.length > 0) {
+          preloadSequence(INJECTED.frames);
+          setupModelViewer(INJECTED.models || []);
+        } else {
+          // 2. Standalone manifest.json discovery
+          try {
+            const resp = await fetch('./assets/manifest.json', { cache: 'no-store' });
+            if (resp.ok) {
+              const manifest = await resp.json();
+              const frames = (manifest.frames || []).map(name => './assets/frames/' + name);
+              if (frames.length > 0) {
+                preloadSequence(frames);
+              } else {
+                initFallbackImages();
+              }
+              setupModelViewer((manifest.models || []).map(m => './assets/model/' + m));
+            } else {
+              initFallbackImages();
+            }
+          } catch (_) {
+            initFallbackImages();
+          }
+        }
+
+        computeScrollProgress();
+        updateActiveNav();
+        requestAnimationFrame(tick);
+      }
+
+      function setupModelViewer(modelUrls) {
+        if (!modelUrls || modelUrls.length === 0) return;
+        const toggleBtn = document.getElementById('model-toggle-btn');
+        const wrap = document.getElementById('model-viewer-wrap');
+        toggleBtn.classList.add('visible');
+        let scriptLoaded = false;
+
+        toggleBtn.addEventListener('click', () => {
+          const isOpening = !wrap.classList.contains('active');
+          wrap.classList.toggle('active', isOpening);
+          toggleBtn.textContent = isOpening ? 'Return to Scroll Animation' : 'View Interactive 3D Model';
+          if (isOpening && !scriptLoaded) {
+            scriptLoaded = true;
+            const s = document.createElement('script');
+            s.type = 'module';
+            s.src = 'https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js';
+            document.head.appendChild(s);
+            wrap.innerHTML = `<model-viewer src="${modelUrls[0]}" alt="Signature S'mores Iced Latte 3D Model" camera-controls auto-rotate shadow-intensity="1" style="width:100%;height:100%;max-width:720px;background:transparent;"></model-viewer>`;
+          }
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        computeScrollProgress();
+        updateActiveNav();
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        lastRenderedKey = '';
+        computeScrollProgress();
+      }, { passive: true });
+
+      discoverAssetsAndStart();
+    })();
+  </script>
+</body>
+</html>
